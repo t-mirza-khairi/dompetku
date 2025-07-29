@@ -1,0 +1,1 @@
+package com.vegapunk.dompetku.model.enums;
