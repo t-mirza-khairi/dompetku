@@ -1,0 +1,73 @@
+erDiagram
+    users {
+        UUID id PK "Primary Key"
+        VARCHAR googleId UK "Unique Google User ID"
+        VARCHAR email UK "User's Email"
+        VARCHAR name
+        VARCHAR avatarUrl
+        TIMESTAMPTZ created_at
+        TIMESTAMPTZ updated_at
+    }
+
+    accounts {
+        UUID id PK
+        UUID userId FK "Foreign Key to users"
+        VARCHAR name "e.g., 'BCA', 'GoPay'"
+        VARCHAR type "e.g., 'BANK_ACCOUNT', 'E_WALLET'"
+        DECIMAL initialBalance
+        VARCHAR currencyCode "e.g., 'IDR'"
+        TIMESTAMPTZ createdAt
+        TIMESTAMPTZ updatedAt
+    }
+
+    categories {
+        UUID id PK
+        UUID userId FK "Foreign Key to users"
+        VARCHAR name "e.g., 'Makanan', 'Transportasi'"
+        VARCHAR type "INCOME or EXPENSE"
+        TIMESTAMPTZ createdAt
+        TIMESTAMPTZ updatedAt
+    }
+
+    transactions {
+        UUID id PK
+        UUID accountId FK "Foreign Key to accounts"
+        UUID categoryId FK "Foreign Key to categories (nullable)"
+        VARCHAR type "INCOME, EXPENSE, or TRANSFER"
+        DECIMAL amount
+        VARCHAR description
+        DATE transactionDate
+        TIMESTAMPTZ createdAt
+        TIMESTAMPTZ updatedAt
+    }
+
+    budgets {
+        UUID id PK
+        UUID userId FK "Foreign Key to users"
+        UUID categoryId FK "Foreign Key to categories"
+        DECIMAL amount "Budgeted amount"
+        INT periodMonth "e.g., 7 for July"
+        INT periodYear "e.g., 2025"
+        TIMESTAMPTZ createdAt
+        TIMESTAMPTZ updatedAt
+    }
+
+    debts {
+        UUID id PK
+        UUID userId FK "Foreign Key to users"
+        VARCHAR type "DEBT (I owe), RECEIVABLE (I'm owed)"
+        VARCHAR personName "Name of the person involved"
+        DECIMAL amount
+        DATE dueDate "Optional due date"
+        VARCHAR status "PAID or UNPAID"
+        TIMESTAMPTZ createdAt
+        TIMESTAMPTZ updatedAt
+    }
+
+    users ||--o{ accounts : "manages"
+    users ||--o{ categories : "defines"
+    users ||--o{ budgets : "sets"
+    users ||--o{ debts : "tracks"
+    accounts ||--o{ transactions : "has"
+    categories ||--o{ transactions : "classifies"
+    categories ||--o{ budgets : "has budget for"

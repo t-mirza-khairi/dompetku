@@ -1,0 +1,235 @@
+openapi: 3.0.3
+info:
+  title: "Personal Finance API"
+  description: "API for managing personal finances, including accounts, transactions, budgets, and debts."
+  version: "1.0.0"
+
+servers:
+  - url: "/api/v1"
+    description: "API Version 1"
+
+security:
+  - BearerAuth: []
+
+tags:
+  - name: "Authentication"
+    description: "Handles user authentication via Google OAuth2 and token issuance."
+  - name: "User"
+    description: "Operations related to the logged-in user's profile."
+  - name: "Accounts"
+    description: "CRUD operations for user's financial accounts (wallets, bank accounts, etc.)."
+
+paths:
+  /auth/google/url:
+    get:
+      tags: ["Authentication"]
+      summary: "Get Google OAuth2 Login URL"
+      description: "Provides the URL for the frontend to redirect the user to for Google authentication."
+      security: [] # Public
+      responses:
+        "200":
+          description: "Successfully retrieved the URL."
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  url:
+                    type: string
+                    format: uri
+                    example: "https://accounts.google.com/o/oauth2/v2/auth?..."
+
+  /auth/google/callback:
+    get:
+      tags: ["Authentication"]
+      summary: "Google OAuth2 Callback"
+      description: "The endpoint Google redirects to after user consent. The backend exchanges the code for a user session JWT."
+      security: []
+      parameters:
+        - name: code
+          in: query
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: "Authentication successful. Returns the application's JWT."
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  token:
+                    type: string
+                    example: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+
+  /users/me:
+    get:
+      tags: ["User"]
+      summary: "Get Current User Profile"
+      description: "Retrieves the profile information of the currently authenticated user."
+      responses:
+        "200":
+          description: "Successful response"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+
+  /accounts:
+    get:
+      tags: ["Accounts"]
+      summary: "List All Accounts"
+      description: "Retrieves a list of all financial accounts for the logged-in user."
+      responses:
+        "200":
+          description: "A list of accounts."
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Account"
+    post:
+      tags: ["Accounts"]
+      summary: "Create a New Account"
+      description: "Adds a new financial account for the logged-in user."
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AccountCreateRequest"
+      responses:
+        "201":
+          description: "Account created successfully."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Account"
+
+  /accounts/{accountId}:
+    get:
+      tags: ["Accounts"]
+      summary: "Get Account by ID"
+      parameters:
+        - name: accountId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: "Single account details."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Account"
+    put:
+      tags: ["Accounts"]
+      summary: "Update an Account"
+      parameters:
+        - name: accountId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AccountUpdateRequest"
+      responses:
+        "200":
+          description: "Account updated successfully."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Account"
+    delete:
+      tags: ["Accounts"]
+      summary: "Delete an Account"
+      parameters:
+        - name: accountId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "204":
+          description: "Account deleted successfully. No content."
+
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: "JWT token obtained after successful login via Google OAuth2"
+
+  schemas:
+    User:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        email:
+          type: string
+          format: email
+        name:
+          type: string
+        avatar_url:
+          type: string
+          format: uri
+        created_at:
+          type: string
+          format: date-time
+
+    Account:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        type:
+          type: string
+          enum: [BANK_ACCOUNT, E_WALLET, CASH]
+        balance:
+          type: number
+          format: double
+          description: "Calculated current balance of the account."
+        currency_code:
+          type: string
+          example: "IDR"
+        created_at:
+          type: string
+          format: date-time
+
+    AccountCreateRequest:
+      type: object
+      required: [name, type, initial_balance]
+      properties:
+        name:
+          type: string
+          example: "Rekening BCA"
+        type:
+          type: string
+          enum: [BANK_ACCOUNT, E_WALLET, CASH]
+        initial_balance:
+          type: number
+          format: double
+          description: "The starting balance when creating the account."
+
+    AccountUpdateRequest:
+      type: object
+      properties:
+        name:
+          type: string
+          example: "BCA Utama"
