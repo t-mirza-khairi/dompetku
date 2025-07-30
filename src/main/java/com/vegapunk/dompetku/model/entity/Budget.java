@@ -24,7 +24,7 @@ import java.util.UUID;
 @Setter
 @Builder
 @Table(name = "budgets")
-public class Budget extends AuditableEntity {
+public class Budget extends BaseEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)

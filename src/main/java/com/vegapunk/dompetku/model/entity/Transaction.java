@@ -28,7 +28,7 @@ import java.util.UUID;
 @Setter
 @Builder
 @Table(name = "transactions")
-public class Transaction extends AuditableEntity {
+public class Transaction extends BaseEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)

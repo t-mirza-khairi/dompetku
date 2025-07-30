@@ -30,7 +30,7 @@ import java.util.UUID;
 @Setter
 @Builder
 @Table(name = "accounts")
-public class Account extends AuditableEntity {
+public class Account extends BaseEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)

@@ -10,18 +10,18 @@ import org.springframework.data.annotation.LastModifiedDate;
 import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 
 import java.sql.Timestamp;
+import java.time.ZonedDateTime;
 
 @Getter
 @Setter
 @MappedSuperclass
 @EntityListeners(AuditingEntityListener.class)
-public class AuditableEntity {
+public class BaseEntity {
 
     @CreatedDate
     @Column(nullable = false, updatable = false)
-    private Timestamp createdAt;
+    private ZonedDateTime createdAt;
 
     @LastModifiedDate
-    private Timestamp updatedAt;
-
+    private ZonedDateTime updatedAt;
 }

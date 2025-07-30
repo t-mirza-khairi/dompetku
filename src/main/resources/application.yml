@@ -21,21 +21,3 @@ spring:
     properties:
       hibernate:
         dialect: org.hibernate.dialect.PostgreSQLDialect
-
-dompetku:
-  cors:
-    allowed-origins: http://localhost:3000,http://127.0.0.1:3000
-  cloud:
-    credentials:
-      access-key: SvKy2kUr4M3MGEYE
-      secret-key: knwDtqXx9BdzTtnCBlr8F2f6hWIddUh5
-    s3:
-      url: http://localhost
-      secure: false
-      port: 9000
-      allowed-buckets: avatar
-      allowed-content-types: image/jpeg, image/png
-      default-buckets: avatar
-      max-file-size: 5242880
-      path-style-access: true
-    enabled: true

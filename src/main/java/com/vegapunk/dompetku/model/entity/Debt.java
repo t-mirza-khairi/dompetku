@@ -28,7 +28,7 @@ import java.util.UUID;
 @NoArgsConstructor
 @Builder
 @Table(name = "debts")
-public class Debt extends AuditableEntity {
+public class Debt extends BaseEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
