@@ -1,1 +1,0 @@
-package com.vegapunk.dompetku.model.entity;
