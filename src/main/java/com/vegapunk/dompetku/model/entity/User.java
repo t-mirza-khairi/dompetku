@@ -64,10 +64,6 @@ public class User extends BaseEntity {
     @OneToOne(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
     private LocalCredentials localCredentials;
 
-    @Builder.Default
-    @Column(nullable = false)
-    private boolean enabled = false;
-
     private LocalDateTime accountLockedUntil;
 
     @Enumerated(EnumType.STRING)

@@ -48,7 +48,6 @@ public class CustomOAuth2UserService extends OidcUserService {
         appUser.setGoogleId(googleId);
         appUser.setName((String) attributes.get("name"));
         appUser.setAvatarUrl((String) attributes.get("picture"));
-        appUser.setEnabled(true);
         userRepository.save(appUser);
 
         return CustomUserDetails.createForOidc(appUser, oidcUser);
@@ -59,7 +58,6 @@ public class CustomOAuth2UserService extends OidcUserService {
             .email(email)
             .googleId((String) attributes.get("sub"))
             .name((String) attributes.get("given_name"))
-            .enabled(true)
             .role(Role.USER)
             .build();
     }

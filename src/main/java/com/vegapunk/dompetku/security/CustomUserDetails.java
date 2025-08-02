@@ -43,11 +43,6 @@ public record CustomUserDetails(
     }
 
     @Override
-    public boolean isEnabled() {
-        return this.user.isEnabled();
-    }
-
-    @Override
     public boolean isAccountNonLocked() {
         return this.user.getAccountLockedUntil() == null || LocalDateTime.now().isAfter(this.user.getAccountLockedUntil());
     }
