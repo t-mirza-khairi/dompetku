@@ -1,12 +1,16 @@
 package com.vegapunk.dompetku.model.entity;
 
+import com.vegapunk.dompetku.model.enums.Role;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.OneToMany;
+import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -14,7 +18,10 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.time.LocalDateTime;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 import java.util.UUID;
 
 @Entity
@@ -30,7 +37,7 @@ public class User extends BaseEntity {
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
 
-    @Column(unique = true, nullable = false)
+    @Column(nullable = false)
     private String googleId;
 
     @Column(nullable = false, unique = true)
@@ -39,6 +46,7 @@ public class User extends BaseEntity {
     @Column(nullable = false)
     private String name;
 
+    @Column(length = 2048)
     private String avatarUrl;
 
     @OneToMany(mappedBy = "users", cascade = CascadeType.ALL)
@@ -52,4 +60,17 @@ public class User extends BaseEntity {
 
     @OneToMany(mappedBy = "users", cascade = CascadeType.ALL)
     private List<Budget> budgets;
+
+    @OneToOne(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
+    private LocalCredentials localCredentials;
+
+    @Builder.Default
+    @Column(nullable = false)
+    private boolean enabled = false;
+
+    private LocalDateTime accountLockedUntil;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private Role role;
 }
