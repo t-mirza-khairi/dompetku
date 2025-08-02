@@ -12,8 +12,5 @@ import java.util.UUID;
 public interface UserRepository extends JpaRepository<User, UUID> {
 
     Optional<User> findByEmail(String email);
-
-    @Query("SELECT u FROM User u JOIN  u.socialConnections sc WHERE sc.provider = :provider AND sc.providerId = :providerId")
-    Optional<User> findBySocialConnection(@Param("provider") String provider, @Param("providerId") String providerId);
-
+    Optional<User> findByGoogleId(String googleId);
 }

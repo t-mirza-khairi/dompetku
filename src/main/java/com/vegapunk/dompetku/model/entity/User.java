@@ -37,12 +37,16 @@ public class User extends BaseEntity {
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
 
+    @Column(nullable = false)
+    private String googleId;
+
     @Column(nullable = false, unique = true)
     private String email;
 
     @Column(nullable = false)
     private String name;
 
+    @Column(length = 2048)
     private String avatarUrl;
 
     @OneToMany(mappedBy = "users", cascade = CascadeType.ALL)
@@ -69,8 +73,4 @@ public class User extends BaseEntity {
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     private Role role;
-
-    @Builder.Default
-    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
-    private Set<SocialConnection> socialConnections = new HashSet<>();
 }

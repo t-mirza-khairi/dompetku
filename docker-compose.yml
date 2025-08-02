@@ -13,26 +13,8 @@ services:
     networks:
       - dompetku-net
 
-  minio:
-    container_name: minio_storage
-    image: docker.io/bitnami/minio:2022
-    ports:
-      - "9000:9000"
-      - "9001:9001"
-    environment:
-      - MINIO_ROOT_USER=mirzatmk
-      - MINIO_ROOT_PASSWORD=mirzatmk
-      - MINIO_DEFAULT_BUCKETS=avatar
-    volumes:
-      - 'minio_data:/data'
-    networks:
-      - dompetku-net
-
-
 volumes:
   postgres-data:
-  minio_data:
-  redis-data:
 
 networks:
   dompetku-net:

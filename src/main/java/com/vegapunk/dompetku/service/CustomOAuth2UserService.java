@@ -2,7 +2,6 @@ package com.vegapunk.dompetku.service;
 
 import com.vegapunk.dompetku.error.enums.ErrorCode;
 import com.vegapunk.dompetku.error.exception.ApiException;
-import com.vegapunk.dompetku.model.entity.SocialConnection;
 import com.vegapunk.dompetku.model.entity.User;
 import com.vegapunk.dompetku.model.enums.Role;
 import com.vegapunk.dompetku.repository.UserRepository;
@@ -38,17 +37,17 @@ public class CustomOAuth2UserService extends OidcUserService {
         }
 
         var provider = userRequest.getClientRegistration().getRegistrationId().toUpperCase();
-        var providerId = oidcUser.getName();
+        var googleId = oidcUser.getName();
 
-        var appUser = userRepository
-            .findBySocialConnection(provider, providerId)
-            .orElseGet(() -> userRepository
-                .findByEmail(email)
-                .orElseGet(() -> createNewOAuthUser(email, attributes))
-            );
 
-        upsertSocialConnection(appUser, provider, providerId, attributes);
+        var appUser = userRepository.findByGoogleId(googleId)
+                .orElseGet(() -> userRepository.findByEmail(email)
+                    .orElseGet(() -> createNewOAuthUser(email, attributes)));
 
+
+        appUser.setGoogleId(googleId);
+        appUser.setName((String) attributes.get("name"));
+        appUser.setAvatarUrl((String) attributes.get("picture"));
         appUser.setEnabled(true);
         userRepository.save(appUser);
 
@@ -58,27 +57,10 @@ public class CustomOAuth2UserService extends OidcUserService {
     private User createNewOAuthUser(String email, Map<String, Object> attributes) {
         return User.builder()
             .email(email)
+            .googleId((String) attributes.get("sub"))
             .name((String) attributes.get("given_name"))
             .enabled(true)
             .role(Role.USER)
             .build();
-    }
-
-    private void upsertSocialConnection(User user, String provider, String providerId, Map<String, Object> attributes) {
-        var connection = user.getSocialConnections().stream()
-            .filter(sc -> sc.getProvider().equals(provider))
-            .findFirst()
-            .orElseGet(() -> {
-                SocialConnection newConnection = SocialConnection.builder()
-                    .user(user)
-                    .provider(provider)
-                    .build();
-                user.getSocialConnections().add(newConnection);
-                return newConnection;
-            });
-
-        connection.setProviderId(providerId);
-        connection.setDisplayName((String) attributes.get("name"));
-        connection.setImageUrl((String) attributes.get("picture"));
     }
 }
