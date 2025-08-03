@@ -6,15 +6,19 @@ import lombok.Builder;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.validation.annotation.Validated;
 
+import java.time.Duration;
+
 @Builder
 @Validated
 @ConfigurationProperties(prefix = "dompetku.jwt")
 public record JwtProperties(
     @NotBlank
     String secretKey,
+    @NotBlank
+    String issuer,
     @Min(0)
-    long jwtExpiration,
+    Duration expiration,
     @Min(0)
-    long refreshExpiration
+    Duration refreshTokenExpiration
 ) {
 }

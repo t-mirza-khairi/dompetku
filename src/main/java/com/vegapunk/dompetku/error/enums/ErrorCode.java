@@ -32,7 +32,10 @@ public enum ErrorCode {
     JWT_TOKEN_INVALID("JWT_TOKEN_INVALID", "Authentication token is invalid or could not be processed. Please log in again.", HttpStatus.UNAUTHORIZED),
 
     // -- Email Category (MAIL) --
-    MAIL_SENDING_FAILED("MAIL_SENDING_FAILED", "Failed to send email. Please try again later or contact support.", HttpStatus.INTERNAL_SERVER_ERROR);
+    MAIL_SENDING_FAILED("MAIL_SENDING_FAILED", "Failed to send email. Please try again later or contact support.", HttpStatus.INTERNAL_SERVER_ERROR),
+
+    // ACCOUNT EXCEPTION
+    ACCOUNT_ALREADY_EXISTS("ACCOUNT_ALREADY_EXISTS", "Account already exists.", HttpStatus.CONFLICT);
 
     private final String code;
     private final String message;

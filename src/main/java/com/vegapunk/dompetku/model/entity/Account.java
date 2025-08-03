@@ -1,6 +1,7 @@
 package com.vegapunk.dompetku.model.entity;
 
 import com.vegapunk.dompetku.model.enums.AccountType;
+import com.vegapunk.dompetku.model.enums.CurrencyCode;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -20,6 +21,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.math.BigDecimal;
+import java.util.Currency;
 import java.util.List;
 import java.util.UUID;
 
@@ -47,7 +49,7 @@ public class Account extends BaseEntity {
     private BigDecimal initialBalance;
 
     @Column(nullable = false)
-    private String currencyCode;
+    private CurrencyCode currencyCode;
 
     @ManyToOne
     @JoinColumn(name = "user_id", nullable = false)

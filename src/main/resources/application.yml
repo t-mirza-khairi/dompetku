@@ -16,7 +16,7 @@ spring:
       leak-detection-threshold: 60000
   jpa:
     hibernate:
-      ddl-auto: create-only
+      ddl-auto: create-drop
     show-sql: true
     properties:
       hibernate:
@@ -44,9 +44,10 @@ spring:
 
 dompetku:
   jwt:
+    expiration: 15m
+    refresh-token-expiration: 7d
+    issuer: dompetku.com
     secret-key: 68MgtfdqHq58HejVmW0s/eAg5fLgYzF3gnS2V7PobQvE0SEm2hVJN2JWe5/ljJ18Id8UtkvVvigIVz+W+yQ0aQ==
-    jwt-expiration: 86400000
-    refresh-expiration: 604800000
   oauth2:
     frontend-redirect-url: http://localhost:3000/auth/oauth-callback
     frontend-error-url: http://localhost:3000/auth/login

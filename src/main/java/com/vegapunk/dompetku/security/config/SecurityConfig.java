@@ -1,7 +1,9 @@
 package com.vegapunk.dompetku.security.config;
 
-import com.vegapunk.dompetku.config.OAuth2SuccessHandler;
-import com.vegapunk.dompetku.service.CustomOAuth2UserService;
+import com.vegapunk.dompetku.model.entity.User;
+import com.vegapunk.dompetku.security.filter.JwtAuthFilter;
+import com.vegapunk.dompetku.security.handler.OAuth2FailureHandler;
+import com.vegapunk.dompetku.security.handler.OAuth2SuccessHandler;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -9,6 +11,7 @@ import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 
 @Configuration
 @EnableWebSecurity
@@ -16,7 +19,8 @@ import org.springframework.security.web.SecurityFilterChain;
 public class SecurityConfig {
 
     private final OAuth2SuccessHandler onAuthenticationSuccess;
-    private final CustomOAuth2UserService customOAuth2UserService;
+    private final OAuth2FailureHandler oAuth2FailureHandler;
+    private final JwtAuthFilter jwtAuthFilter;
 
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
@@ -32,11 +36,10 @@ public class SecurityConfig {
                     .authenticated()
                 )
             .oauth2Login(oauth2 -> oauth2
-                .userInfoEndpoint(userInfo -> userInfo
-                    .oidcUserService(this.customOAuth2UserService)
-                )
                 .successHandler(this.onAuthenticationSuccess)
+                .failureHandler(this.oAuth2FailureHandler)
             )
+            .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class)
             .build();
     }
 }

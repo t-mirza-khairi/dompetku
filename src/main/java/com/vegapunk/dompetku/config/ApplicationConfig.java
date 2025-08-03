@@ -10,17 +10,19 @@ import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
+import java.util.UUID;
+
 @Configuration
 @RequiredArgsConstructor
 public class ApplicationConfig {
 
     private final UserRepository userRepository;
-//
-//    @Bean
-//    public UserDetailsService userDetailsService() {
-//        return email -> userRepository.findByEmail(email)
-//            .orElseThrow(() -> new UsernameNotFoundException(String.format("User with email %s not found", email)));
-//    }
+
+    @Bean
+    public UserDetailsService userDetailsService() {
+        return id -> userRepository.findById(UUID.fromString(id))
+            .orElseThrow(() -> new UsernameNotFoundException(String.format("User with email %s not found", id)));
+    }
 
     @Bean
     public PasswordEncoder passwordEncoder() {
