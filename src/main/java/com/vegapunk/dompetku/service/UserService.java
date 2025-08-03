@@ -12,8 +12,8 @@ public class UserService {
 
     private final UserRepository userRepository;
 
-    public User processOAuth2User(OAuth2User oAuth2User){
-        var email =  oAuth2User.<String>getAttribute("email");
+    public User processOAuth2User(OAuth2User oAuth2User) {
+        var email = oAuth2User.<String>getAttribute("email");
         var name = oAuth2User.<String>getAttribute("name");
         var avatarUrl = oAuth2User.<String>getAttribute("picture");
         var googleId = oAuth2User.<String>getAttribute("sub");

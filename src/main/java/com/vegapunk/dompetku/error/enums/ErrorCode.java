@@ -35,7 +35,10 @@ public enum ErrorCode {
     MAIL_SENDING_FAILED("MAIL_SENDING_FAILED", "Failed to send email. Please try again later or contact support.", HttpStatus.INTERNAL_SERVER_ERROR),
 
     // ACCOUNT EXCEPTION
-    ACCOUNT_ALREADY_EXISTS("ACCOUNT_ALREADY_EXISTS", "Account already exists.", HttpStatus.CONFLICT);
+    ACCOUNT_ALREADY_EXISTS("ACCOUNT_ALREADY_EXISTS", "Account already exists.", HttpStatus.CONFLICT),
+    TOKEN_EXPIRED("Your session has expired. Please log in again", "A token has expired.", HttpStatus.UNAUTHORIZED),
+
+    ;
 
     private final String code;
     private final String message;

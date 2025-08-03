@@ -1,6 +1,6 @@
 package com.vegapunk.dompetku.security.handler;
 
-import com.vegapunk.dompetku.config.properties.OAuth2ClientProperties;
+import com.vegapunk.dompetku.security.config.properties.OAuth2ClientProperties;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
@@ -25,14 +25,18 @@ public class OAuth2FailureHandler extends SimpleUrlAuthenticationFailureHandler 
         AuthenticationException exception
     ) throws IOException {
         log.warn("OAuth2 Authentication failed: {}", exception.getMessage());
+
         String errorCode = "unknown_error";
+
         if (exception instanceof OAuth2AuthenticationException oAuth2Exception) {
             errorCode = oAuth2Exception.getError().getErrorCode();
         }
+
         var targetUrl = UriComponentsBuilder.fromUriString(oAuth2ClientProperties.frontendErrorUrl())
             .queryParam("error", errorCode)
             .build()
             .toUriString();
+
         getRedirectStrategy().sendRedirect(request, response, targetUrl);
     }
 }

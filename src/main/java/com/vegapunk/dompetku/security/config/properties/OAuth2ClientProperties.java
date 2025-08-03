@@ -1,4 +1,4 @@
-package com.vegapunk.dompetku.config.properties;
+package com.vegapunk.dompetku.security.config.properties;
 
 import jakarta.validation.constraints.NotBlank;
 import lombok.Builder;

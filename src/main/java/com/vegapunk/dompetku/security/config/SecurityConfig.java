@@ -1,6 +1,5 @@
 package com.vegapunk.dompetku.security.config;
 
-import com.vegapunk.dompetku.model.entity.User;
 import com.vegapunk.dompetku.security.filter.JwtAuthFilter;
 import com.vegapunk.dompetku.security.handler.OAuth2FailureHandler;
 import com.vegapunk.dompetku.security.handler.OAuth2SuccessHandler;
@@ -29,7 +28,8 @@ public class SecurityConfig {
             .authorizeHttpRequests(authorize -> authorize
                     .requestMatchers(
                         "/login/oauth2/**",
-                        "/oauth2/**"
+                        "/oauth2/**",
+                        "/api/v1/auth/**"
                     )
                     .permitAll()
                     .anyRequest()

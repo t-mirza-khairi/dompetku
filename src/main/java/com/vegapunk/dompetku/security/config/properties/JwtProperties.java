@@ -1,7 +1,8 @@
-package com.vegapunk.dompetku.config.properties;
+package com.vegapunk.dompetku.security.config.properties;
 
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import lombok.Builder;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.validation.annotation.Validated;
@@ -16,9 +17,9 @@ public record JwtProperties(
     String secretKey,
     @NotBlank
     String issuer,
-    @Min(0)
+    @NotNull
     Duration expiration,
-    @Min(0)
+    @NotNull
     Duration refreshTokenExpiration
 ) {
 }
