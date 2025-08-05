@@ -29,7 +29,9 @@ public class SecurityConfig {
                     .requestMatchers(
                         "/login/oauth2/**",
                         "/oauth2/**",
-                        "/api/v1/auth/**"
+                        "/api/v1/auth/**",
+                        "/swagger-ui/**",
+                        "/v3/api-docs/**"
                     )
                     .permitAll()
                     .anyRequest()
