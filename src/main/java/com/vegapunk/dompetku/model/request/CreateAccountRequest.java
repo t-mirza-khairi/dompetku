@@ -12,8 +12,6 @@ public record CreateAccountRequest(
     @NotBlank
     String name,
     @NotNull
-    AccountType type,
-    @NotNull
-    BigDecimal initialBalance
-) {
+    AccountType type
+) implements Request {
 }

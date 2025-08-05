@@ -27,8 +27,8 @@ spring:
       client:
         registration:
           google:
-            client-id: 208306123869-bmvskbelv040tsu5756ufg9oe49nnmdo.apps.googleusercontent.com
-            client-secret: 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
+            client-id:
+            client-secret:
             scope:
               - openid
               - profile

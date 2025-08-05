@@ -16,5 +16,5 @@ public record AccountResponse(
     BigDecimal balance,
     CurrencyCode currencyCode,
     ZonedDateTime createdAt
-) {
+) implements Response {
 }

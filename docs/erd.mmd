@@ -1,73 +1,82 @@
 erDiagram
     users {
         UUID id PK "Primary Key"
-        VARCHAR googleId UK "Unique Google User ID"
+        VARCHAR google_id UK "Unique Google ID"
         VARCHAR email UK "User's Email"
-        VARCHAR name
-        VARCHAR avatarUrl
-        TIMESTAMPTZ created_at
-        TIMESTAMPTZ updated_at
+        VARCHAR name "User's Full Name"
+        VARCHAR avatar_url "URL to Profile Picture"
+        TIMESTAMPTZ created_at "Creation Timestamp"
+        TIMESTAMPTZ updated_at "Last Update Timestamp"
+    }
+
+    refresh_tokens {
+        UUID id PK "Primary Key"
+        UUID user_id FK "Foreign Key to users"
+        VARCHAR token UK "Hashed Refresh Token"
+        TIMESTAMPTZ expiry_date "Token Expiration Time"
     }
 
     accounts {
         UUID id PK
-        UUID userId FK "Foreign Key to users"
+        UUID user_id FK "Foreign Key to users"
         VARCHAR name "e.g., 'BCA', 'GoPay'"
-        VARCHAR type "e.g., 'BANK_ACCOUNT', 'E_WALLET'"
-        DECIMAL initialBalance
-        VARCHAR currencyCode "e.g., 'IDR'"
-        TIMESTAMPTZ createdAt
-        TIMESTAMPTZ updatedAt
+        VARCHAR type "BANK_ACCOUNT, E_WALLET, CASH"
+        DECIMAL balance "Current Balance"
+        VARCHAR currency_code "e.g., 'IDR'"
+        TIMESTAMPTZ deleted_at "Soft Delete Timestamp (nullable)"
+        TIMESTAMPTZ created_at
+        TIMESTAMPTZ updated_at
     }
 
     categories {
         UUID id PK
-        UUID userId FK "Foreign Key to users"
+        UUID user_id FK "Foreign Key to users"
         VARCHAR name "e.g., 'Makanan', 'Transportasi'"
         VARCHAR type "INCOME or EXPENSE"
-        TIMESTAMPTZ createdAt
-        TIMESTAMPTZ updatedAt
+        TIMESTAMPTZ created_at
+        TIMESTAMPTZ updated_at
     }
 
     transactions {
         UUID id PK
-        UUID accountId FK "Foreign Key to accounts"
-        UUID categoryId FK "Foreign Key to categories (nullable)"
+        UUID account_id FK "Foreign Key to accounts"
+        UUID category_id FK "Foreign Key to categories (nullable)"
         VARCHAR type "INCOME, EXPENSE, or TRANSFER"
         DECIMAL amount
-        VARCHAR description
-        DATE transactionDate
-        TIMESTAMPTZ createdAt
-        TIMESTAMPTZ updatedAt
+        VARCHAR description "Transaction Details"
+        DATE transaction_date
+        TIMESTAMPTZ created_at
+        TIMESTAMPTZ updated_at
     }
 
     budgets {
         UUID id PK
-        UUID userId FK "Foreign Key to users"
-        UUID categoryId FK "Foreign Key to categories"
+        UUID user_id FK "Foreign Key to users"
+        UUID category_id FK "Foreign Key to categories"
         DECIMAL amount "Budgeted amount"
-        INT periodMonth "e.g., 7 for July"
-        INT periodYear "e.g., 2025"
-        TIMESTAMPTZ createdAt
-        TIMESTAMPTZ updatedAt
+        INT period_year "e.g., 2025"
+        INT period_month "e.g., 8 for August"
+        TIMESTAMPTZ created_at
+        TIMESTAMPTZ updated_at
     }
 
     debts {
         UUID id PK
-        UUID userId FK "Foreign Key to users"
+        UUID user_id FK "Foreign Key to users"
         VARCHAR type "DEBT (I owe), RECEIVABLE (I'm owed)"
-        VARCHAR personName "Name of the person involved"
+        VARCHAR person_name "Name of the person involved"
         DECIMAL amount
-        DATE dueDate "Optional due date"
+        DATE due_date "Optional due date"
         VARCHAR status "PAID or UNPAID"
-        TIMESTAMPTZ createdAt
-        TIMESTAMPTZ updatedAt
+        TIMESTAMPTZ created_at
+        TIMESTAMPTZ updated_at
     }
 
     users ||--o{ accounts : "manages"
     users ||--o{ categories : "defines"
     users ||--o{ budgets : "sets"
     users ||--o{ debts : "tracks"
+    users ||--|| refresh_tokens : "has one"
     accounts ||--o{ transactions : "has"
     categories ||--o{ transactions : "classifies"
-    categories ||--o{ budgets : "has budget for"
+    categories ||--o{ budgets : "is budgeted for"

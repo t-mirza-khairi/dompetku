@@ -1,119 +1,68 @@
-openapi: 3.0.3
+openapi: 3.1.0
 info:
-  title: "Personal Finance API"
-  description: "API for managing personal finances, including accounts, transactions, budgets, and debts."
-  version: "1.0.0"
-
+  title: Dompetku API
+  description: Dokumentasi API untuk Aplikasi Manajemen Keuangan Pribadi Dompetku.
+  version: v1
 servers:
-  - url: "/api/v1"
-    description: "API Version 1"
-
-security:
-  - BearerAuth: []
-
-tags:
-  - name: "Authentication"
-    description: "Handles user authentication via Google OAuth2 and token issuance."
-  - name: "User"
-    description: "Operations related to the logged-in user's profile."
-  - name: "Accounts"
-    description: "CRUD operations for user's financial accounts (wallets, bank accounts, etc.)."
-
+  - url: http://localhost:8080
+    description: Generated server url
 paths:
-  /auth/google/url:
-    get:
-      tags: ["Authentication"]
-      summary: "Get Google OAuth2 Login URL"
-      description: "Provides the URL for the frontend to redirect the user to for Google authentication."
-      security: [] # Public
-      responses:
-        "200":
-          description: "Successfully retrieved the URL."
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  url:
-                    type: string
-                    format: uri
-                    example: "https://accounts.google.com/o/oauth2/v2/auth?..."
-
-  /auth/google/callback:
-    get:
-      tags: ["Authentication"]
-      summary: "Google OAuth2 Callback"
-      description: "The endpoint Google redirects to after user consent. The backend exchanges the code for a user session JWT."
-      security: []
+  /api/v1/transactions/{id}:
+    put:
+      tags:
+        - transaction-controller
+      operationId: updateTransaction
       parameters:
-        - name: code
-          in: query
+        - name: id
+          in: path
           required: true
           schema:
             type: string
-      responses:
-        "200":
-          description: "Authentication successful. Returns the application's JWT."
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  token:
-                    type: string
-                    example: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
-
-  /users/me:
-    get:
-      tags: ["User"]
-      summary: "Get Current User Profile"
-      description: "Retrieves the profile information of the currently authenticated user."
-      responses:
-        "200":
-          description: "Successful response"
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/User"
-
-  /accounts:
-    get:
-      tags: ["Accounts"]
-      summary: "List All Accounts"
-      description: "Retrieves a list of all financial accounts for the logged-in user."
-      responses:
-        "200":
-          description: "A list of accounts."
-          content:
-            application/json:
-              schema:
-                type: array
-                items:
-                  $ref: "#/components/schemas/Account"
-    post:
-      tags: ["Accounts"]
-      summary: "Create a New Account"
-      description: "Adds a new financial account for the logged-in user."
+            format: uuid
       requestBody:
-        required: true
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AccountCreateRequest"
+              $ref: "#/components/schemas/TransactionRequest"
+        required: true
       responses:
-        "201":
-          description: "Account created successfully."
+        "200":
+          description: OK
           content:
-            application/json:
+            '*/*':
               schema:
-                $ref: "#/components/schemas/Account"
-
-  /accounts/{accountId}:
-    get:
-      tags: ["Accounts"]
-      summary: "Get Account by ID"
+                $ref: "#/components/schemas/ApiResponseTransactionResponse"
+  /api/v1/categories/{id}:
+    put:
+      tags:
+        - category-controller
+      operationId: updateCategory
       parameters:
-        - name: accountId
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CategoryRequest"
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/ApiResponseCategoryResponse"
+    delete:
+      tags:
+        - category-controller
+      operationId: deleteCategory
+      parameters:
+        - name: id
           in: path
           required: true
           schema:
@@ -121,76 +70,504 @@ paths:
             format: uuid
       responses:
         "200":
-          description: "Single account details."
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/Account"
+          description: OK
+  /api/v1/accounts/{id}:
     put:
-      tags: ["Accounts"]
-      summary: "Update an Account"
+      tags:
+        - account-controller
+      operationId: updateAccount
       parameters:
-        - name: accountId
+        - name: id
           in: path
           required: true
           schema:
             type: string
             format: uuid
       requestBody:
-        required: true
         content:
           application/json:
             schema:
               $ref: "#/components/schemas/AccountUpdateRequest"
+        required: true
       responses:
         "200":
-          description: "Account updated successfully."
+          description: OK
           content:
-            application/json:
+            '*/*':
               schema:
-                $ref: "#/components/schemas/Account"
+                $ref: "#/components/schemas/ApiResponseAccountResponse"
     delete:
-      tags: ["Accounts"]
-      summary: "Delete an Account"
+      tags:
+        - account-controller
+      operationId: deleteAccount
       parameters:
-        - name: accountId
+        - name: id
           in: path
           required: true
           schema:
             type: string
             format: uuid
       responses:
-        "204":
-          description: "Account deleted successfully. No content."
-
+        "200":
+          description: OK
+  /api/v1/transactions:
+    get:
+      tags:
+        - transaction-controller
+      operationId: getAllTransactions
+      parameters:
+        - name: startDate
+          in: query
+          required: false
+          schema:
+            type: string
+            format: date
+        - name: endDate
+          in: query
+          required: false
+          schema:
+            type: string
+            format: date
+        - name: accountId
+          in: query
+          required: false
+          schema:
+            type: string
+            format: uuid
+        - name: type
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: pageable
+          in: query
+          required: true
+          schema:
+            $ref: "#/components/schemas/Pageable"
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/ApiResponsePagedResponseTransactionResponse"
+    post:
+      tags:
+        - transaction-controller
+      operationId: createTransaction
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TransactionRequest"
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/ApiResponseTransactionResponse"
+  /api/v1/transactions/transfer:
+    post:
+      tags:
+        - transaction-controller
+      operationId: createTransfer
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TransferRequest"
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/ApiResponseSuccessResponse"
+  /api/v1/onboarding/setup:
+    post:
+      tags:
+        - onboarding-controller
+      operationId: setupOnboarding
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/OnboardingSetupRequest"
+        required: true
+      responses:
+        "200":
+          description: OK
+  /api/v1/debts:
+    get:
+      tags:
+        - debt-controller
+      operationId: getAllDebts
+      parameters:
+        - name: status
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: type
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: pageable
+          in: query
+          required: true
+          schema:
+            $ref: "#/components/schemas/Pageable"
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/ApiResponsePagedResponseDebtResponse"
+    post:
+      tags:
+        - debt-controller
+      operationId: createDebt
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DebtRequest"
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/ApiResponseDebtResponse"
+  /api/v1/debts/{debtId}/settle:
+    post:
+      tags:
+        - debt-controller
+      operationId: settleDebt
+      parameters:
+        - name: debtId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DebtSettlementRequest"
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/ApiResponseSuccessResponse"
+  /api/v1/categories:
+    get:
+      tags:
+        - category-controller
+      operationId: getAllCategories
+      parameters:
+        - name: type
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: search
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: pageable
+          in: query
+          required: true
+          schema:
+            $ref: "#/components/schemas/Pageable"
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/ApiResponsePagedResponseCategoryResponse"
+    post:
+      tags:
+        - category-controller
+      operationId: createCategory
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CategoryRequest"
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/ApiResponseCategoryResponse"
+  /api/v1/budgets:
+    post:
+      tags:
+        - budget-controller
+      operationId: createOrUpdateBudget
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BudgetRequest"
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/ApiResponseBudgetResponse"
+  /api/v1/auth/refresh:
+    post:
+      tags:
+        - auth-controller
+      operationId: refreshAuthenticationToken
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TokenRefreshRequest"
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/ApiResponseAuthResponse"
+  /api/v1/auth/google/signin:
+    post:
+      tags:
+        - auth-controller
+      operationId: authenticateWithGoogle
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/GoogleSignInRequest"
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/ApiResponseAuthResponse"
+  /api/v1/accounts:
+    get:
+      tags:
+        - account-controller
+      operationId: getAllAccounts
+      parameters:
+        - name: type
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: pageable
+          in: query
+          required: true
+          schema:
+            $ref: "#/components/schemas/Pageable"
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/ApiResponsePagedResponseAccountResponse"
+    post:
+      tags:
+        - account-controller
+      operationId: createAccount
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AccountCreateRequest"
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/ApiResponseAccountResponse"
+  /api/v1/reports/summary:
+    get:
+      tags:
+        - report-controller
+      operationId: getMonthlySummary
+      parameters:
+        - name: year
+          in: query
+          required: false
+          schema:
+            type: integer
+            format: int32
+            default: 2025
+        - name: month
+          in: query
+          required: false
+          schema:
+            type: integer
+            format: int32
+            default: 8
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/ApiResponseFinancialReportResponse"
+  /api/v1/reports/budget-status:
+    get:
+      tags:
+        - report-controller
+      operationId: getBudgetStatus
+      parameters:
+        - name: year
+          in: query
+          required: false
+          schema:
+            type: integer
+            format: int32
+            default: 2025
+        - name: month
+          in: query
+          required: false
+          schema:
+            type: integer
+            format: int32
+            default: 8
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/ApiResponseListBudgetStatusResponse"
+  /api/v1/transactions/{transactionId}:
+    delete:
+      tags:
+        - transaction-controller
+      operationId: deleteTransaction
+      parameters:
+        - name: transactionId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: OK
 components:
-  securitySchemes:
-    BearerAuth:
-      type: http
-      scheme: bearer
-      bearerFormat: JWT
-      description: "JWT token obtained after successful login via Google OAuth2"
-
   schemas:
-    User:
+    TransactionRequest:
+      type: object
+      properties:
+        accountId:
+          type: string
+          format: uuid
+        categoryId:
+          type: string
+          format: uuid
+        amount:
+          type: number
+          minimum: 0.0
+        type:
+          type: string
+          enum:
+            - INCOME
+            - EXPENSE
+            - TRANSFER
+        transactionDate:
+          type: string
+          format: date
+        description:
+          type: string
+      required:
+        - accountId
+        - amount
+        - categoryId
+        - transactionDate
+        - type
+    ApiResponseTransactionResponse:
+      type: object
+      properties:
+        message:
+          type: string
+        data:
+          $ref: "#/components/schemas/TransactionResponse"
+        errors: {}
+    TransactionResponse:
       type: object
       properties:
         id:
           type: string
           format: uuid
-        email:
+        accountId:
           type: string
-          format: email
-        name:
+          format: uuid
+        accountName:
           type: string
-        avatar_url:
+        categoryId:
           type: string
-          format: uri
-        created_at:
+          format: uuid
+        categoryName:
+          type: string
+        type:
+          type: string
+        amount:
+          type: number
+        description:
+          type: string
+        transactionDate:
+          type: string
+          format: date
+        createdAt:
           type: string
           format: date-time
-
-    Account:
+    CategoryRequest:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 1
+        type:
+          type: string
+          enum:
+            - INCOME
+            - EXPENSE
+      required:
+        - name
+        - type
+    ApiResponseCategoryResponse:
+      type: object
+      properties:
+        message:
+          type: string
+        data:
+          $ref: "#/components/schemas/CategoryResponse"
+        errors: {}
+    CategoryResponse:
       type: object
       properties:
         id:
@@ -200,36 +577,429 @@ components:
           type: string
         type:
           type: string
-          enum: [BANK_ACCOUNT, E_WALLET, CASH]
-        balance:
-          type: number
-          format: double
-          description: "Calculated current balance of the account."
-        currency_code:
-          type: string
-          example: "IDR"
-        created_at:
+        createdAt:
           type: string
           format: date-time
-
-    AccountCreateRequest:
-      type: object
-      required: [name, type, initial_balance]
-      properties:
-        name:
-          type: string
-          example: "Rekening BCA"
-        type:
-          type: string
-          enum: [BANK_ACCOUNT, E_WALLET, CASH]
-        initial_balance:
-          type: number
-          format: double
-          description: "The starting balance when creating the account."
-
     AccountUpdateRequest:
       type: object
       properties:
         name:
           type: string
-          example: "BCA Utama"
+          minLength: 1
+      required:
+        - name
+    AccountResponse:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        type:
+          type: string
+        balance:
+          type: number
+        currencyCode:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+    ApiResponseAccountResponse:
+      type: object
+      properties:
+        message:
+          type: string
+        data:
+          $ref: "#/components/schemas/AccountResponse"
+        errors: {}
+    TransferRequest:
+      type: object
+      properties:
+        fromAccountId:
+          type: string
+          format: uuid
+        toAccountId:
+          type: string
+          format: uuid
+        amount:
+          type: number
+          minimum: 0.0
+        transactionDate:
+          type: string
+          format: date
+        description:
+          type: string
+      required:
+        - amount
+        - fromAccountId
+        - toAccountId
+        - transactionDate
+    ApiResponseSuccessResponse:
+      type: object
+      properties:
+        message:
+          type: string
+        data:
+          $ref: "#/components/schemas/SuccessResponse"
+        errors: {}
+    SuccessResponse:
+      type: object
+      properties:
+        message:
+          type: string
+    OnboardingSetupRequest:
+      type: object
+      properties:
+        setupOption:
+          type: string
+          enum:
+            - USE_DEFAULTS
+            - BLANK_SLATE
+      required:
+        - setupOption
+    DebtRequest:
+      type: object
+      properties:
+        type:
+          type: string
+          enum:
+            - DEBT
+            - RECEIVABLE
+        personName:
+          type: string
+          minLength: 1
+        amount:
+          type: number
+          minimum: 0.0
+        dueDate:
+          type: string
+          format: date
+      required:
+        - amount
+        - personName
+        - type
+    ApiResponseDebtResponse:
+      type: object
+      properties:
+        message:
+          type: string
+        data:
+          $ref: "#/components/schemas/DebtResponse"
+        errors: {}
+    DebtResponse:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        type:
+          type: string
+        personName:
+          type: string
+        amount:
+          type: number
+        dueDate:
+          type: string
+          format: date
+        status:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+    DebtSettlementRequest:
+      type: object
+      properties:
+        accountId:
+          type: string
+          format: uuid
+      required:
+        - accountId
+    BudgetRequest:
+      type: object
+      properties:
+        categoryId:
+          type: string
+          format: uuid
+        amount:
+          type: number
+          minimum: 0.0
+        year:
+          type: integer
+          format: int32
+        month:
+          type: integer
+          format: int32
+          maximum: 12
+          minimum: 1
+      required:
+        - amount
+        - categoryId
+        - month
+        - year
+    ApiResponseBudgetResponse:
+      type: object
+      properties:
+        message:
+          type: string
+        data:
+          $ref: "#/components/schemas/BudgetResponse"
+        errors: {}
+    BudgetResponse:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        categoryId:
+          type: string
+          format: uuid
+        categoryName:
+          type: string
+        amount:
+          type: number
+        year:
+          type: integer
+          format: int32
+        month:
+          type: integer
+          format: int32
+    TokenRefreshRequest:
+      type: object
+      properties:
+        refreshToken:
+          type: string
+          minLength: 1
+      required:
+        - refreshToken
+    ApiResponseAuthResponse:
+      type: object
+      properties:
+        message:
+          type: string
+        data:
+          $ref: "#/components/schemas/AuthResponse"
+        errors: {}
+    AuthResponse:
+      type: object
+      properties:
+        access_token:
+          type: string
+        refresh_token:
+          type: string
+    GoogleSignInRequest:
+      type: object
+      properties:
+        idToken:
+          type: string
+          minLength: 1
+      required:
+        - idToken
+    AccountCreateRequest:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 1
+        type:
+          type: string
+          enum:
+            - BANK_ACCOUNT
+            - E_WALLET
+            - CASH
+      required:
+        - name
+        - type
+    Pageable:
+      type: object
+      properties:
+        page:
+          type: integer
+          format: int32
+          minimum: 0
+        size:
+          type: integer
+          format: int32
+          minimum: 1
+        sort:
+          type: array
+          items:
+            type: string
+    ApiResponsePagedResponseTransactionResponse:
+      type: object
+      properties:
+        message:
+          type: string
+        data:
+          $ref: "#/components/schemas/PagedResponseTransactionResponse"
+        errors: {}
+    PagedResponseTransactionResponse:
+      type: object
+      properties:
+        content:
+          type: array
+          items:
+            $ref: "#/components/schemas/TransactionResponse"
+        page:
+          type: integer
+          format: int32
+        size:
+          type: integer
+          format: int32
+        totalElements:
+          type: integer
+          format: int64
+        totalPages:
+          type: integer
+          format: int32
+        last:
+          type: boolean
+    ApiResponseFinancialReportResponse:
+      type: object
+      properties:
+        message:
+          type: string
+        data:
+          $ref: "#/components/schemas/FinancialReportResponse"
+        errors: {}
+    FinancialReportResponse:
+      type: object
+      properties:
+        startDate:
+          type: string
+          format: date
+        endDate:
+          type: string
+          format: date
+        totalIncome:
+          type: number
+        totalExpense:
+          type: number
+        netIncome:
+          type: number
+        expenseByCategory:
+          type: object
+          additionalProperties:
+            type: number
+    ApiResponseListBudgetStatusResponse:
+      type: object
+      properties:
+        message:
+          type: string
+        data:
+          type: array
+          items:
+            $ref: "#/components/schemas/BudgetStatusResponse"
+        errors: {}
+    BudgetStatusResponse:
+      type: object
+      properties:
+        budgetId:
+          type: string
+          format: uuid
+        categoryId:
+          type: string
+          format: uuid
+        categoryName:
+          type: string
+        budgetedAmount:
+          type: number
+        totalSpent:
+          type: number
+        remainingAmount:
+          type: number
+        spendingPercentage:
+          type: number
+          format: double
+    ApiResponsePagedResponseDebtResponse:
+      type: object
+      properties:
+        message:
+          type: string
+        data:
+          $ref: "#/components/schemas/PagedResponseDebtResponse"
+        errors: {}
+    PagedResponseDebtResponse:
+      type: object
+      properties:
+        content:
+          type: array
+          items:
+            $ref: "#/components/schemas/DebtResponse"
+        page:
+          type: integer
+          format: int32
+        size:
+          type: integer
+          format: int32
+        totalElements:
+          type: integer
+          format: int64
+        totalPages:
+          type: integer
+          format: int32
+        last:
+          type: boolean
+    ApiResponsePagedResponseCategoryResponse:
+      type: object
+      properties:
+        message:
+          type: string
+        data:
+          $ref: "#/components/schemas/PagedResponseCategoryResponse"
+        errors: {}
+    PagedResponseCategoryResponse:
+      type: object
+      properties:
+        content:
+          type: array
+          items:
+            $ref: "#/components/schemas/CategoryResponse"
+        page:
+          type: integer
+          format: int32
+        size:
+          type: integer
+          format: int32
+        totalElements:
+          type: integer
+          format: int64
+        totalPages:
+          type: integer
+          format: int32
+        last:
+          type: boolean
+    ApiResponsePagedResponseAccountResponse:
+      type: object
+      properties:
+        message:
+          type: string
+        data:
+          $ref: "#/components/schemas/PagedResponseAccountResponse"
+        errors: {}
+    PagedResponseAccountResponse:
+      type: object
+      properties:
+        content:
+          type: array
+          items:
+            $ref: "#/components/schemas/AccountResponse"
+        page:
+          type: integer
+          format: int32
+        size:
+          type: integer
+          format: int32
+        totalElements:
+          type: integer
+          format: int64
+        totalPages:
+          type: integer
+          format: int32
+        last:
+          type: boolean
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT

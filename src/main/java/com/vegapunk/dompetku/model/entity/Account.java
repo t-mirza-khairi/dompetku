@@ -21,6 +21,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.math.BigDecimal;
+import java.time.ZonedDateTime;
 import java.util.List;
 import java.util.UUID;
 
@@ -45,7 +46,7 @@ public class Account extends BaseEntity {
     private AccountType type;
 
     @Column(nullable = false)
-    private BigDecimal initialBalance;
+    private BigDecimal balance;
 
     @Column(nullable = false)
     private CurrencyCode currencyCode;
@@ -56,4 +57,6 @@ public class Account extends BaseEntity {
 
     @OneToMany(mappedBy = "accounts", cascade = CascadeType.ALL)
     private List<Transaction> transactions;
+
+    private ZonedDateTime deletedAt;
 }
