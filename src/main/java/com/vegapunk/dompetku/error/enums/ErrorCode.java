@@ -30,6 +30,16 @@ public enum ErrorCode {
 
     // BUDGET EXCEPTION
     BUDGET_ALREADY_EXISTS("BUDGET_ALREADY_EXISTS", "Budget already exists.", HttpStatus.CONFLICT),
+
+    // Transaction Exception
+    TRANSACTION_NOT_FOUND("TRANSACTION_NOT_FOUND", "Transaction not found.", HttpStatus.NOT_FOUND),
+    INSUFFICIENT_FUNDS("INSUFFICIENT_FUNDS", "Insufficient funds.", HttpStatus.BAD_REQUEST),
+    INVALID_TRANSFER_SELF("INVALID_TRANSFER_SELF", "The source and destination accounts cannot be the same for a transfer", HttpStatus.BAD_REQUEST),
+
+    // Debt Exception
+    DEBT_NOT_FOUND("DEBT_NOT_FOUND", "Debt not found.", HttpStatus.NOT_FOUND),
+    DEBT_BEEN_PAID("DEBT_BEEN_PAID", "Debt has been paid.", HttpStatus.BAD_REQUEST),
+
     ;
 
     private final String code;

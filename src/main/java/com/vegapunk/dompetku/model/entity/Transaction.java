@@ -18,6 +18,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.math.BigDecimal;
+import java.time.Instant;
 import java.util.Date;
 import java.util.UUID;
 
@@ -44,13 +45,13 @@ public class Transaction extends BaseEntity {
     private String description;
 
     @Column(nullable = false)
-    private Date transactionDate;
+    private Instant transactionDate;
 
     @ManyToOne
     @JoinColumn(name = "account_id", nullable = false)
     private Account accounts;
 
     @ManyToOne
-    @JoinColumn(name = "category_id", nullable = false)
+    @JoinColumn(name = "category_id")
     private Category categories;
 }

@@ -1,5 +1,6 @@
 package com.vegapunk.dompetku.model.entity;
 
+import com.vegapunk.dompetku.model.enums.DebtStatus;
 import com.vegapunk.dompetku.model.enums.DebtType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -18,6 +19,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.math.BigDecimal;
+import java.time.Instant;
 import java.util.Date;
 import java.util.UUID;
 
@@ -44,10 +46,11 @@ public class Debt extends BaseEntity {
     @Column(nullable = false)
     private BigDecimal amount;
 
-    private Date dueDate;
+    private Instant dueDate;
 
+    @Enumerated(EnumType.STRING)
     @Column(nullable = false)
-    private String status;
+    private DebtStatus status;
 
     @ManyToOne
     @JoinColumn(name = "user_id", nullable = false)
