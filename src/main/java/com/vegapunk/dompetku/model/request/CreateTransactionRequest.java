@@ -6,6 +6,8 @@ import lombok.Builder;
 
 import java.math.BigDecimal;
 import java.time.Instant;
+import java.time.LocalDate;
+import java.time.ZonedDateTime;
 import java.util.UUID;
 
 @Builder
@@ -19,7 +21,7 @@ public record CreateTransactionRequest(
     @NotNull
     TransactionType type,
     @NotNull
-    Instant transactionDate,
+    LocalDate transactionDate,
     String description
 ) implements Request {
 }

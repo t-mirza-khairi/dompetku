@@ -5,6 +5,7 @@ import lombok.Builder;
 
 import java.math.BigDecimal;
 import java.time.Instant;
+import java.time.LocalDate;
 import java.time.ZonedDateTime;
 import java.util.Date;
 import java.util.UUID;
@@ -19,7 +20,7 @@ public record TransactionResponse(
     TransactionType type,
     BigDecimal amount,
     String description,
-    Instant transactionDate,
+    LocalDate transactionDate,
     ZonedDateTime createdAt
 ) implements Response {
 }

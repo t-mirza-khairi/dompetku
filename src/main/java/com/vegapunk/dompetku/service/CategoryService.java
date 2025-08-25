@@ -14,6 +14,7 @@ import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.RequestBody;
 
 import java.util.UUID;
@@ -24,6 +25,7 @@ public class CategoryService {
 
     private final CategoryRepository categoryRepository;
 
+    @Transactional
     public ApiResponse<CategoryResponse> createCategory(CreateCategoryRequest request, User user) {
         if (categoryRepository.existsByUsersAndNameIgnoreCase(user, request.name())) {
             throw new ApiException(ErrorCode.CATEGORY_ALREADY_EXISTS);
@@ -86,6 +88,7 @@ public class CategoryService {
             .build();
     }
 
+    @Transactional
     public ApiResponse<CategoryResponse> updateCategory(UUID id, @Valid UpdateCategoryRequest request, User user) {
         var category = categoryRepository.findByIdAndUsers(id, user)
             .orElseThrow(() -> new ApiException(ErrorCode.CATEGORY_NOT_FOUND));
@@ -106,6 +109,7 @@ public class CategoryService {
             .build();
     }
 
+    @Transactional
     public ApiResponse deleteCategory(UUID id, User user) {
         var category = categoryRepository.findByIdAndUsers(id, user)
             .orElseThrow(() -> new ApiException(ErrorCode.CATEGORY_NOT_FOUND));

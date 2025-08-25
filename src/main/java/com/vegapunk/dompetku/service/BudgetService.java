@@ -11,6 +11,7 @@ import com.vegapunk.dompetku.model.response.BudgetResponse;
 import com.vegapunk.dompetku.repository.BudgetRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
 @RequiredArgsConstructor
@@ -18,6 +19,7 @@ public class BudgetService {
 
     private final BudgetRepository budgetRepository;
 
+    @Transactional
     public ApiResponse<BudgetResponse> createBudget(CreateBudgetRequest request, User user) {
         if (budgetRepository.existsByUsersAndCategories_Id(user, request.categoryId())) {
             throw new ApiException(ErrorCode.BUDGET_ALREADY_EXISTS);

@@ -19,6 +19,8 @@ import lombok.Setter;
 
 import java.math.BigDecimal;
 import java.time.Instant;
+import java.time.LocalDate;
+import java.time.ZonedDateTime;
 import java.util.Date;
 import java.util.UUID;
 
@@ -45,7 +47,7 @@ public class Transaction extends BaseEntity {
     private String description;
 
     @Column(nullable = false)
-    private Instant transactionDate;
+    private LocalDate transactionDate;
 
     @ManyToOne
     @JoinColumn(name = "account_id", nullable = false)

@@ -7,6 +7,8 @@ import lombok.Builder;
 
 import java.math.BigDecimal;
 import java.time.Instant;
+import java.time.LocalDate;
+import java.time.ZonedDateTime;
 import java.util.UUID;
 
 @Builder
@@ -15,7 +17,7 @@ public record UpdateTransactionRequest(
     UUID categoryId,
     BigDecimal amount,
     TransactionType type,
-    Instant transactionDate,
+    LocalDate transactionDate,
     String description
 ) implements Request {
 }

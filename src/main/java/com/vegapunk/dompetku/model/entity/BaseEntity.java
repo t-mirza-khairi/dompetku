@@ -23,4 +23,6 @@ public class BaseEntity {
 
     @LastModifiedDate
     private ZonedDateTime updatedAt;
+
+    private ZonedDateTime startDate;
 }

@@ -20,7 +20,7 @@ public class ApiException extends RuntimeException {
         this.details = null;
     }
 
-    public ApiException(ErrorCode errorCode, String customMessage) {
+    public  ApiException(ErrorCode errorCode, String customMessage) {
         super(customMessage);
         this.errorCode = errorCode;
         this.httpStatus = errorCode.getHttpStatus();

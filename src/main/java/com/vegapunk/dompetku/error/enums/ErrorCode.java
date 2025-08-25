@@ -40,6 +40,9 @@ public enum ErrorCode {
     DEBT_NOT_FOUND("DEBT_NOT_FOUND", "Debt not found.", HttpStatus.NOT_FOUND),
     DEBT_BEEN_PAID("DEBT_BEEN_PAID", "Debt has been paid.", HttpStatus.BAD_REQUEST),
 
+    // Budget Exception
+    BUDGET_NOT_FOUND("BUDGET_NOT_FOUND", "Budget not found.", HttpStatus.NOT_FOUND),
+
     ;
 
     private final String code;

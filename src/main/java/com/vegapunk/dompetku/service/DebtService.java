@@ -23,8 +23,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.time.Instant;
-import java.time.ZonedDateTime;
+import java.time.LocalDate;
 import java.util.UUID;
 
 @Service
@@ -99,7 +98,7 @@ public class DebtService {
             .type(transactionType)
             .amount(debt.getAmount())
             .description(String.format("Paid debt of %s", debt.getAmount()))
-            .transactionDate(Instant.now())
+            .transactionDate(LocalDate.now())
             .build();
         transactionRepository.save(transaction);
 

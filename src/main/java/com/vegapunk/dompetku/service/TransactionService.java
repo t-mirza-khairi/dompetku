@@ -227,6 +227,9 @@ public class TransactionService {
         var transaction = transactionRepository.findByIdAndAccounts_Users_Id(id, user.getId())
             .orElseThrow(() -> new ApiException(ErrorCode.TRANSACTION_NOT_FOUND));
 
+        var account = transaction.getAccounts();
+        transaction.getAccounts().setBalance(account.getBalance().add(transaction.getAmount()));
+
         transactionRepository.delete(transaction);
 
         return ApiResponse.builder()

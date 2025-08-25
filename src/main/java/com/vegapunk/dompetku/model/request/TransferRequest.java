@@ -5,6 +5,9 @@ import lombok.Builder;
 
 import java.math.BigDecimal;
 import java.time.Instant;
+import java.time.LocalDate;
+import java.time.ZonedDateTime;
+import java.time.zone.ZoneRulesProvider;
 import java.util.UUID;
 
 @Builder
@@ -16,7 +19,7 @@ public record TransferRequest(
     @NotNull
     BigDecimal amount,
     @NotNull
-    Instant transactionDate,
+    LocalDate transactionDate,
     String description
 ) implements Request {
 }
