@@ -43,6 +43,9 @@ public enum ErrorCode {
     // Budget Exception
     BUDGET_NOT_FOUND("BUDGET_NOT_FOUND", "Budget not found.", HttpStatus.NOT_FOUND),
 
+    // Onboarding setup
+    ONBOARDING_SETUP_NOT_ALLOWED("ONBOARDING_SETUP_NOT_ALLOWED", "Onboarding setup is not allowed.", HttpStatus.BAD_REQUEST),
+
     ;
 
     private final String code;

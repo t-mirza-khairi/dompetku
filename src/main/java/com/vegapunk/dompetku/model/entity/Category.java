@@ -48,7 +48,4 @@ public class Category extends BaseEntity {
 
     @OneToMany(mappedBy = "categories", cascade = CascadeType.ALL)
     private List<Budget> budgets;
-
-    @OneToMany(mappedBy = "categories", cascade = CascadeType.ALL)
-    private List<Transaction> transactions;
 }

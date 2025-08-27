@@ -52,6 +52,43 @@ dompetku:
     frontend-redirect-url: http://localhost:3000/auth/oauth-callback
     frontend-error-url: http://localhost:3000/auth/login
 
+default:
+  accounts:
+    - name: Cash
+      type: CASH
+      balance: 0
+    - name: BCA
+      type: BANK_ACCOUNT
+      balance: 0
+    - name: GoPay
+      type: E_WALLET
+      balance: 0
+    - name: Dana
+      type: E_WALLET
+      balance: 0
+    - name: BSI
+      type: BANK_ACCOUNT
+      balance: 0
+
+  categories:
+    - name: Jajan Bulanan
+      type: INCOME
+    - name: Gaji
+      type: EXPENSE
+    - name: Bonus
+      type: INCOME
+    - name: Investasi
+      type: EXPENSE
+    - name: Makanan
+      type: EXPENSE
+    - name: Transportasi
+      type: EXPENSE
+    - name: Hiburan
+      type: EXPENSE
+    - name: Tagihan
+      type: EXPENSE
+
+
 logging:
   level:
     root: info

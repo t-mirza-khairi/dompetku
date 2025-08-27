@@ -46,6 +46,8 @@ public class User extends BaseEntity implements UserDetails {
     @Column(length = 2048)
     private String avatarUrl;
 
+    private boolean onboardingSetup = false;
+
     @OneToMany(mappedBy = "users", cascade = CascadeType.ALL)
     private List<Account> accounts;
 
